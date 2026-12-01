@@ -1,0 +1,79 @@
+/*
+  Preview for Tomáš Řehák (chimney sweep, Zlín). Scoped to .rh so it never touches the portfolio.
+  Colours from a sweep's world: ash grey, soot black, brass buttons of the uniform.
+*/
+.rh {
+  --rh-ash: #e3e3df;      /* page background */
+  --rh-paper: #f8f8f5;    /* the "revizní zpráva" panel */
+  --rh-soot: #1d1c1a;     /* text, dark band */
+  --rh-soot-soft: #4a4845;/* secondary text, 7:1 on ash */
+  --rh-line: #c4c3bd;     /* thin rules */
+  --rh-brass: #c9a24a;    /* buttons only, soot text on it = 7:1 */
+  --rh-brass-hi: #d9b765; /* button hover */
+  --rh-brass-light: #dcb963; /* highlights on the dark band, 9:1 on soot */
+  --rh-on-soot: #ecebe6;
+
+  background: var(--rh-ash);
+  color: var(--rh-soot);
+  font-family: var(--font-barlow), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.rh h1,
+.rh h2,
+.rh .rh-display {
+  font-family: var(--font-barlow-condensed), var(--font-barlow), sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.rh :focus-visible {
+  outline: 3px solid var(--rh-soot);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.rh .rh-dark :focus-visible {
+  outline-color: var(--rh-brass-light);
+}
+
+.rh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  transition: background-color 150ms ease;
+}
+
+.rh-btn-brass {
+  background: var(--rh-brass);
+  color: var(--rh-soot);
+}
+
+.rh-btn-brass:hover {
+  background: var(--rh-brass-hi);
+}
+
+.rh-btn-line {
+  border: 2px solid var(--rh-soot);
+  color: var(--rh-soot);
+}
+
+.rh-btn-line:hover {
+  background: var(--rh-soot);
+  color: var(--rh-on-soot);
+}
+
+/* Dotted leader lines like a printed inspection form */
+.rh-form-row {
+  border-bottom: 1px dotted var(--rh-soot-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rh-btn {
+    transition: none;
+  }
+}
