@@ -5,13 +5,14 @@
 .rh {
   --rh-ash: #e3e3df;      /* page background */
   --rh-paper: #f8f8f5;    /* the "revizní zpráva" panel */
-  --rh-soot: #1d1c1a;     /* text, dark band */
+  --rh-soot: #1d1c1a;     /* text, dark sections */
   --rh-soot-soft: #4a4845;/* secondary text, 7:1 on ash */
-  --rh-line: #c4c3bd;     /* thin rules */
-  --rh-brass: #c9a24a;    /* buttons only, soot text on it = 7:1 */
+  --rh-line: #a3a29b;     /* rules between rows, visible on ash */
+  --rh-brass: #c9a24a;    /* buttons and decorative lines only, soot text on it = 7:1 */
   --rh-brass-hi: #d9b765; /* button hover */
-  --rh-brass-light: #dcb963; /* highlights on the dark band, 9:1 on soot */
+  --rh-brass-light: #dcb963; /* text on soot only, 9:1 */
   --rh-on-soot: #ecebe6;
+  --rh-on-soot-soft: #bdbbb4; /* secondary text on soot, 9:1 */
 
   background: var(--rh-ash);
   color: var(--rh-soot);
@@ -36,6 +37,10 @@
   outline-color: var(--rh-brass-light);
 }
 
+.rh .rh-dark .rh-paper :focus-visible {
+  outline-color: var(--rh-soot);
+}
+
 .rh-btn {
   display: inline-flex;
   align-items: center;
@@ -45,7 +50,7 @@
   border-radius: 4px;
   font-weight: 600;
   font-size: 1.0625rem;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 .rh-btn-brass {
@@ -57,14 +62,15 @@
   background: var(--rh-brass-hi);
 }
 
-.rh-btn-line {
-  border: 2px solid var(--rh-soot);
-  color: var(--rh-soot);
+/* Outline button for dark backgrounds */
+.rh-btn-line-light {
+  border: 2px solid var(--rh-on-soot);
+  color: var(--rh-on-soot);
 }
 
-.rh-btn-line:hover {
-  background: var(--rh-soot);
-  color: var(--rh-on-soot);
+.rh-btn-line-light:hover {
+  background: var(--rh-on-soot);
+  color: var(--rh-soot);
 }
 
 /* Dotted leader lines like a printed inspection form */
