@@ -10,8 +10,8 @@ export default function Hero() {
 
       <div className="mt-6 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
         <p className="max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl">
-          Jsem Michal Segeč, junior frontend vývojář. Pro české firmy a agentury stavím rychlé a
-          přístupné weby v Next.js, s opravdovými českými texty místo lorem ipsum.
+          Jsem Michal Segeč a dělám weby pro menší české firmy: řemeslníky, servisy a penziony.
+          Web, který se dobře čte na mobilu, rychle se načte a zákazník z něj hned zavolá.
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <a

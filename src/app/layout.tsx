@@ -11,14 +11,14 @@ const hanken = Hanken_Grotesk({
 });
 
 const description =
-  "Junior frontend vývojář. Stavím rychlé a přístupné weby v Next.js pro české firmy a agentury.";
+  "Weby pro menší české firmy: dobře čitelné na mobilu, rychlé a s texty z vašich recenzí. Návrh úvodní stránky zdarma.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(me.url),
-  title: "Michal Segeč, frontend vývojář",
+  title: "Michal Segeč: weby pro menší firmy",
   description,
   alternates: { canonical: "/" },
-  openGraph: { type: "website", locale: "cs_CZ", title: "Michal Segeč, frontend vývojář", description },
+  openGraph: { type: "website", locale: "cs_CZ", title: "Michal Segeč: weby pro menší firmy", description },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

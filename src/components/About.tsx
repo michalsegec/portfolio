@@ -13,8 +13,9 @@ export default function About() {
         <div className="lg:col-span-5">
           <h2 className="text-3xl leading-tight font-semibold tracking-[-0.025em] sm:text-4xl">O mně</h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-soft">
-            Hledám spolupráci s agenturou na DPP: hotové sekce podle vašeho návrhu, úpravy
-            existujících webů nebo menší weby od začátku.
+            Jsem junior frontend vývojář a weby stavím v Next.js. Kromě vlastních zakázek hledám
+            spolupráci s agenturou na DPP: hotové sekce podle vašeho návrhu, úpravy existujících
+            webů nebo menší weby od začátku.
           </p>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">
             Každý web před odevzdáním kontroluji: rychlost v PageSpeed, přístupnost a zobrazení na

@@ -2,7 +2,7 @@ import { me } from "@/lib/site";
 
 const links = [
   { href: "#prace", label: "Práce" },
-  { href: "#o-mne", label: "O mně" },
+  { href: "#pro-firmy", label: "Pro firmy" },
   { href: "#kontakt", label: "Kontakt" },
 ];
 

@@ -8,7 +8,7 @@ export default function Contact() {
     <footer id="kontakt" className="bg-ink text-white">
       <div className="mx-auto max-w-6xl px-4 pt-20 pb-10 sm:px-6 lg:pt-28">
         <h2 className="text-3xl leading-tight font-semibold tracking-[-0.025em] sm:text-4xl">
-          Máte malý projekt nebo zkušební úkol?
+          Chcete návrh webu zdarma, nebo máte zkušební úkol?
         </h2>
         <a
           href={`mailto:${me.email}`}
@@ -16,7 +16,13 @@ export default function Contact() {
         >
           {me.email}
         </a>
-        <p className="mt-6 text-lg text-white/80">Odpovím do 24 hodin.</p>
+        <p className="mt-6 text-lg text-white/80">
+          Odpovím do 24 hodin. Raději formulář?{" "}
+          <a href={me.form} className="text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+            Vyplňte dotazník k webu
+          </a>
+          .
+        </p>
 
         <div className="mt-20 flex flex-col gap-3 border-t border-white/15 pt-6 text-sm text-white/70 sm:flex-row sm:justify-between">
           <p>© {year} {me.name}</p>

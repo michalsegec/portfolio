@@ -70,32 +70,37 @@ export default function CaseStudy() {
             </div>
           </div>
 
-          {/* Two real screenshots: the phone version and the calculator */}
-          <div className="grid grid-cols-5 gap-4 self-start lg:sticky lg:top-10 lg:col-span-5">
-            <figure className="col-span-2">
-              <Image
-                src="/work/korinek-mobile.png"
-                alt="Web Kořínek na mobilu: nahoře fotka koupelny, pod ní nadpis a tlačítko Spočítat cenu koupelny"
-                width={1170}
-                height={2532}
-                sizes="(min-width: 1024px) 180px, 40vw"
-                className="w-full rounded-lg border border-line"
-              />
-              <figcaption className="mt-2 text-sm text-ink-soft">Mobil</figcaption>
-            </figure>
-            <figure className="col-span-3">
-              <Image
-                src="/work/korinek-calculator.png"
-                alt="Kalkulačka na webu Kořínek: volby velikosti a vybavení koupelny a zelený panel s orientační cenou"
-                width={2880}
-                height={1800}
-                sizes="(min-width: 1024px) 280px, 60vw"
-                className="aspect-[3/4] w-full rounded-lg border border-line object-cover object-[75%_40%]"
-              />
-              <figcaption className="mt-2 text-sm text-ink-soft">Kalkulačka ceny</figcaption>
-            </figure>
-          </div>
+          {/* The phone version: most customers of a local firm come on a phone */}
+          <figure className="mx-auto w-full max-w-[17rem] self-start lg:sticky lg:top-10 lg:col-span-5 lg:max-w-[19rem]">
+            <Image
+              src="/work/korinek-mobile.png"
+              alt="Web Kořínek na mobilu: nahoře fotka koupelny, pod ní nadpis a tlačítko Spočítat cenu koupelny"
+              width={1170}
+              height={2532}
+              sizes="(min-width: 1024px) 304px, 272px"
+              className="w-full rounded-[1.75rem] border-[6px] border-ink"
+            />
+            <figcaption className="mt-3 text-center text-sm text-ink-soft">Takhle web vidí většina zákazníků: v telefonu.</figcaption>
+          </figure>
         </div>
+
+        {/* The calculator: a clean screenshot of the whole tool, never cropped by CSS */}
+        <figure className="mt-20">
+          <div className="overflow-hidden rounded-lg border border-line bg-white">
+            <Image
+              src="/work/korinek-calculator.png"
+              alt="Kalkulačka na webu Kořínek: posuvník velikosti koupelny, volby typu bytu a standardu vybavení a vedle zelený panel s orientační cenou 293 000 až 345 000 Kč a tlačítkem Domluvit bezplatnou prohlídku"
+              width={2304}
+              height={1280}
+              sizes="(min-width: 1200px) 1104px, 100vw"
+              className="w-full"
+            />
+          </div>
+          <figcaption className="mt-3 max-w-2xl text-ink-soft">
+            Kalkulačka ceny: zákazník si za minutu spočítá orientační cenu a jedním tlačítkem se objedná
+            na prohlídku. Výsledek se mu sám vyplní do poptávky.
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
