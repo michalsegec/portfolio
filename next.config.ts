@@ -17,7 +17,8 @@ const csp = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
-  images: { formats: ["image/avif", "image/webp"] },
+  // Screenshots are full of small text: quality 90 keeps it sharp (75 = Next default)
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 90] },
   async headers() {
     return [
       {

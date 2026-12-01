@@ -61,6 +61,7 @@ export default function Showcase() {
           alt="Úvodní obrazovka webu Kořínek Renovace: nadpis Koupelna hotová za tři týdny, cenu víte předem, a fotka koupelny"
           fill
           priority
+          quality={90}
           sizes="(min-width: 1200px) 1100px, 100vw"
           className="object-cover object-top"
         />

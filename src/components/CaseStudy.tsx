@@ -71,13 +71,14 @@ export default function CaseStudy() {
           </div>
 
           {/* The phone version: most customers of a local firm come on a phone */}
-          <figure className="mx-auto w-full max-w-[17rem] self-start lg:sticky lg:top-10 lg:col-span-5 lg:max-w-[19rem]">
+          <figure className="mx-auto w-full max-w-[20rem] self-start lg:sticky lg:top-10 lg:col-span-5 lg:max-w-[22rem]">
             <Image
               src="/work/korinek-mobile.png"
               alt="Web Kořínek na mobilu: nahoře fotka koupelny, pod ní nadpis a tlačítko Spočítat cenu koupelny"
               width={1170}
               height={2532}
-              sizes="(min-width: 1024px) 304px, 272px"
+              sizes="(min-width: 1024px) 352px, 320px"
+              quality={90}
               className="w-full rounded-[1.75rem] border-[6px] border-ink"
             />
             <figcaption className="mt-3 text-center text-sm text-ink-soft">Takhle web vidí většina zákazníků: v telefonu.</figcaption>
@@ -93,6 +94,7 @@ export default function CaseStudy() {
               width={2304}
               height={1280}
               sizes="(min-width: 1200px) 1104px, 100vw"
+              quality={90}
               className="w-full"
             />
           </div>
