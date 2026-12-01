@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./rehak.css";
+import { StickyCall } from "./StickyCall";
 
 // Preview (mockup) for a real firm, linked only from one e-mail. Never indexed.
 // Every fact below is verified in Vault/Clients/Řehák kominictví - mini audit.md. Invent nothing.
@@ -64,23 +65,23 @@ const services = [
   },
 ];
 
-// Real reviews from Mapy.com (shortened, wording kept)
+// Real reviews from Mapy.com (shortened, wording kept). Each one says something different.
 const featured = {
-  quote: "Kominík na jedničku – rychlý, důsledný, sám hlídá termíny a ozve se včas.",
-  who: "Anna V.",
-  when: "červen 2026",
+  quote: "Jsem velmi spokojená s odvedenou prací i cenou. Poradí, přijede v domluvený čas, je solidní.",
+  who: "Andrea M.",
+  when: "duben 2026",
 };
 
 const reviews = [
   {
-    quote: "Poradí, přijede v domluvený čas, je solidní.",
-    who: "Andrea M.",
-    when: "duben 2026",
+    quote: "Poradí, případně sám navrhne řešení. Chodí k nám už 10 let a nemáme sebemenší důvod to měnit.",
+    who: "Anna V.",
+    when: "červen 2026",
   },
   {
-    quote: "Dodržen potvrzený termín a čas. Revizní zprávy doručeny přesně, tak jak slíbil.",
-    who: "Jaroslav G.",
-    when: "březen 2024",
+    quote: "Vše bylo, jak jsme domluvili, a vysvětlil podstatné věci ke kolaudaci.",
+    who: "Ot. T.",
+    when: "červen 2024",
   },
 ];
 
@@ -137,7 +138,7 @@ export default function RehakPreview() {
               nového kotle.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={firm.phoneHref} className="rh-btn rh-btn-brass w-full sm:w-auto">
+              <a id="hero-call" href={firm.phoneHref} className="rh-btn rh-btn-brass w-full sm:w-auto">
                 Zavolat {firm.phone}
               </a>
               <a href={`mailto:${firm.email}`} className="rh-btn rh-btn-line-light w-full sm:w-auto">
@@ -197,14 +198,11 @@ export default function RehakPreview() {
                 Termíny hlídám za vás
               </h2>
               <p className="mt-6 max-w-[30rem] text-lg leading-relaxed text-[var(--rh-on-soot-soft)] sm:text-xl">
-                Nemusíte si pamatovat, kdy je čas na další kontrolu komína. Ozvu se sám a domluvíme termín, který
-                vám sedí.
+                Nemusíte si pamatovat, kdy je čas na další kontrolu komína. Ozvu se sám a domluvíme termín.
               </p>
             </div>
-            <figure className="border-l-4 border-[var(--rh-brass)] pl-6">
-              <blockquote className="rh-display text-3xl font-semibold leading-snug text-[var(--rh-brass-light)] sm:text-4xl">
-                „{termsQuote.quote}“
-              </blockquote>
+            <figure>
+              <blockquote className="text-2xl font-medium leading-snug sm:text-3xl">„{termsQuote.quote}“</blockquote>
               <figcaption className="mt-4 text-base text-[var(--rh-on-soot-soft)]">
                 {termsQuote.who}, recenze na Mapy.com, {termsQuote.when}
               </figcaption>
@@ -229,15 +227,13 @@ export default function RehakPreview() {
           </div>
           <div className="mt-10 grid gap-10 md:grid-cols-[1.4fr_1fr]">
             <figure className="md:row-span-2">
-              <blockquote className="rh-display text-3xl font-semibold leading-snug sm:text-4xl">
-                „{featured.quote}“
-              </blockquote>
+              <blockquote className="text-2xl font-medium leading-snug sm:text-3xl">„{featured.quote}“</blockquote>
               <figcaption className="mt-4 text-base text-[var(--rh-soot-soft)]">
                 {featured.who}, {featured.when}
               </figcaption>
             </figure>
             {reviews.map((r) => (
-              <figure key={r.who} className="border-l-4 border-[var(--rh-brass)] pl-5">
+              <figure key={r.who} className="border-t border-[var(--rh-line)] pt-4">
                 <blockquote className="text-lg leading-relaxed">„{r.quote}“</blockquote>
                 <figcaption className="mt-2 text-base text-[var(--rh-soot-soft)]">
                   {r.who}, {r.when}
@@ -294,12 +290,8 @@ export default function RehakPreview() {
         </div>
       </footer>
 
-      {/* Mobile: the call button stays on screen while scrolling */}
-      <div className="rh-dark fixed inset-x-0 bottom-0 z-10 bg-[var(--rh-soot)] px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] md:hidden">
-        <a href={firm.phoneHref} className="rh-btn rh-btn-brass w-full">
-          Zavolat {firm.phone}
-        </a>
-      </div>
+      {/* Mobile: the call button stays on screen once the hero button is gone */}
+      <StickyCall href={firm.phoneHref} phone={firm.phone} watchId="hero-call" />
     </div>
   );
 }
