@@ -1,6 +1,6 @@
 /*
-  Preview for Tomáš Řehák (chimney sweep, Zlín). Scoped to .rh so it never touches the portfolio.
-  Colours from a sweep's world: ash grey, soot black, brass buttons of the uniform.
+  Shared look of all /nahled previews. Scoped to .rh so it never touches the portfolio.
+  Base: ash grey, soot black, brass accent. A firm can override the accent (--rh-brass, --rh-brass-hi).
 */
 .rh {
   --rh-ash: #e3e3df;      /* page background */
