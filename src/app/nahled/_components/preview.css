@@ -83,3 +83,11 @@
     transition: none;
   }
 }
+
+/* .rh-btn is unlayered CSS, so Tailwind's hidden/md:hidden can't switch it. Use these instead. */
+@media (min-width: 768px) {
+  .rh-btn.rh-mobile-only { display: none; }
+}
+@media (max-width: 767.98px) {
+  .rh-btn.rh-desktop-only { display: none; }
+}

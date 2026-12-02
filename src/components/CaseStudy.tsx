@@ -6,13 +6,13 @@ import { korinek } from "@/lib/site";
 const built = [
   "Kalkulačka ceny koupelny: pět otázek, cenové rozpětí a délka prací. Výpočet je v samostatné funkci, oddělený od vzhledu.",
   "Posuvník před/po, který funguje myší, prstem i klávesnicí.",
-  "Poptávkový formulář přes server action: kontrola na serveru, ochrana proti spamu, srozumitelné chyby. Výsledek kalkulačky se do něj vyplní sám.",
+  "Poptávkový formulář (Next.js server action): kontrola na serveru, ochrana proti spamu, srozumitelné chyby. Výsledek kalkulačky se do něj vyplní sám.",
   "Cookie lišta podle českých pravidel: odmítnout jde stejně snadno jako povolit a měření se spustí až po souhlasu.",
 ];
 
 const results = [
-  "PageSpeed 100 ve všech čtyřech kategoriích na mobilu i počítači, hlavní obsah na mobilu za 1,7 s.",
-  "Kontrast WCAG AA, celý web jde ovládat klávesnicí.",
+  "Na mobilu se načte za 1,7 s. V testu rychlosti od Googlu (PageSpeed) má 100 ve všech čtyřech kategoriích.",
+  "Dobře se čte i starším lidem (kontrast podle WCAG AA) a celý jde ovládat klávesnicí.",
   "Web jsem prošel očima tří typických návštěvníků a podle toho opravil deset věcí, například jsem přidal sekci o lidech, kteří k zákazníkovi přijdou.",
 ];
 
@@ -22,9 +22,10 @@ export default function CaseStudy() {
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
         <h2 className="text-4xl leading-[1.05] font-semibold tracking-[-0.03em] sm:text-6xl">Kořínek Renovace</h2>
         <p className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-soft">
-          Ukázkový web pro smyšlenou brněnskou firmu, která rekonstruuje koupelny. Next.js 15, React,
-          TypeScript a Tailwind CSS, nasazeno na Vercelu.
+          Ukázkový web pro smyšlenou brněnskou firmu, která rekonstruuje koupelny. Zákazník si na něm
+          spočítá cenu a hned se objedná na prohlídku.
         </p>
+        <p className="mt-3 text-sm text-ink-soft">Technologie: Next.js 15, React, TypeScript, Tailwind CSS, Vercel.</p>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-medium">
           <a href={korinek.live} className="text-link underline decoration-2 underline-offset-[6px]">
             Živý web

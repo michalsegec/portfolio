@@ -32,7 +32,8 @@ function Check() {
 
 export function Preview({ firm }: { firm: PreviewFirm }) {
   const phoneHref = `tel:+420${firm.phone.replace(/\D/g, "")}`;
-  const reviewsUrl = `https://mapy.com/cs/?source=firm&id=${firm.mapyId}&recenze=1`;
+  const smsHref = `sms:+420${firm.phone.replace(/\D/g, "")}`;
+  const reviewsUrl =`https://mapy.com/cs/?source=firm&id=${firm.mapyId}&recenze=1`;
   const accentStyle = firm.accent
     ? ({ "--rh-brass": firm.accent.base, "--rh-brass-hi": firm.accent.hover } as CSSProperties)
     : undefined;
@@ -77,12 +78,24 @@ export function Preview({ firm }: { firm: PreviewFirm }) {
               <a id="hero-call" href={phoneHref} className="rh-btn rh-btn-brass w-full sm:w-auto">
                 Zavolat {firm.phone}
               </a>
+              {/* Phone: SMS (people on a roof or a ladder can't pick up). Desktop: e-mail */}
+              <a href={smsHref} className="rh-btn rh-btn-line-light rh-mobile-only w-full sm:w-auto">
+                Poslat SMS
+              </a>
               {firm.email && (
-                <a href={`mailto:${firm.email}`} className="rh-btn rh-btn-line-light w-full sm:w-auto">
+                <a href={`mailto:${firm.email}`} className="rh-btn rh-btn-line-light rh-desktop-only">
                   Napsat e-mail
                 </a>
               )}
             </div>
+            {/* Proof right under the call button, not only further down */}
+            <p className="mt-5 text-lg text-[var(--rh-on-soot-soft)]">
+              <span aria-hidden="true" className="text-[var(--rh-brass)]">★</span>{" "}
+              <a href={reviewsUrl} className="font-semibold text-[var(--rh-on-soot)] underline underline-offset-4" target="_blank" rel="noopener noreferrer">
+                {firm.rating} z {firm.reviewCount} hodnocení
+              </a>{" "}
+              na Mapy.com
+            </p>
           </div>
 
           {firm.panel && (
